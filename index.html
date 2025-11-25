@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GYAN KA DEEP - School Library</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Updated color scheme based on the logo (Dark Brown/Gold/Light Gray)
+                        'library-dark': '#2d2424', // Deep Brown/Black
+                        'library-accent': '#e09f3e', // Gold/Orange Accent
+                        'library-light': '#f7f7f7', // Off-White Background
+                        'library-gray': '#a0a0a0', // Grey from logo
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e09f3e;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c78c35;
+        }
+        /* Removed pulsating badge styles as physical stock is removed */
+        
+        .book-card {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .book-card:hover {
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.15);
+            transform: translateY(-3px);
+            border-bottom: 4px solid #e09f3e;
+        }
+        /* Style for the main container to display categories */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+    </style>
+</head>
+<body class="bg-library-light text-library-dark font-sans min-h-screen flex flex-col">
+
+    <!-- Header / Navigation Bar -->
+    <header class="bg-library-dark shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center flex-wrap">
+            
+            <!-- Logo and Main Title (Updated logo size and source) -->
+            <div class="flex items-center space-x-4">
+                <img src="xi.png" alt="School Library Logo - Gyan Ka Deep" class="h-14 w-14 object-contain rounded-full border-2 border-library-accent">
+                <div>
+                    <div class="text-xs font-medium text-library-accent">GOVERNMENT BOYS SEC SCHOOL, DELHI</div>
+                    <div class="text-3xl font-extrabold text-white tracking-wider">
+                        GYAN KA DEEP
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-sm font-medium text-gray-300 mt-2 md:mt-0 text-right">
+                Digital Library Catalogue (Classes 6-10)
+                <div class="text-xs text-library-accent mt-1">
+                    IT/ITES Skill Competition Project
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+
+        <!-- Instruction/Info Section (Explaining the purpose) -->
+        <div class="bg-white p-6 md:p-8 shadow-2xl rounded-xl mb-10 border-t-8 border-library-accent">
+            <h2 class="text-2xl font-bold mb-3 text-library-dark">Welcome to Your Educational Catalogue</h2>
+            <p class="text-gray-600">This catalogue is for reference and learning. Students can browse resources by class and access **free online PDF links** for learning materials like NCERT and our special **'Gyan Ka Saar'** heritage collection.</p>
+        </div>
+
+        <!-- Book Listing Section - Now structured by Category -->
+        <h2 class="text-3xl font-extrabold mb-6 text-library-dark">Library Collection by Class</h2>
+
+        <div id="categorizedBookList">
+            <!-- Categorized book sections will be inserted here by JavaScript -->
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-library-dark mt-12 py-6 text-center text-gray-400 text-sm">
+        <p>A Digital Initiative by GOVERNMENT BOYS SEC SCHOOL, New Delhi, India</p>
+        <p class="mt-1">Project for Skill Competition - IT/ITES Trade &copy; 2025</p>
+    </footer>
+
+    <script>
+        // --- DATA MODEL (MOCK LIBRARY DATA) ---
+        // 'available' (physical stock) property removed as requested
+        const libraryData = [
+            // Class 10
+            { id: 101, title: "Science Textbook - Class 10 (NCERT)", author: "NCERT", subject: "Class 10", isbn: "978-9352920301", pdf: true, localFile: null },
+            { id: 102, title: "Mathematics Textbook - Class 10 (NCERT)", author: "NCERT", subject: "Class 10", isbn: "978-9352920318", pdf: true, localFile: null },
+            { id: 103, title: "Economics (Understanding Development) - Class 10", author: "NCERT", subject: "Class 10", isbn: "978-8174507115", pdf: true, localFile: null },
+            
+            // Class 9
+            { id: 104, title: "Science Textbook - Class 9 (NCERT)", author: "NCERT", subject: "Class 9", isbn: "978-9352920228", pdf: true, localFile: null },
+            { id: 105, title: "Social Science - Democratic Politics - Class 9", author: "NCERT", subject: "Class 9", isbn: "978-9352920280", pdf: true, localFile: null },
+            { id: 106, title: "Kshitij Hindi - Class 9", author: "NCERT", subject: "Class 9", isbn: "978-8177546521", pdf: true, localFile: null },
+
+            // Class 8
+            { id: 107, title: "Ganit (Maths) - Class 8 (NCERT)", author: "NCERT", subject: "Class 8", isbn: "978-9352920198", pdf: true, localFile: null },
+            { id: 108, title: "Ruchira Sanskrit - Class 8", author: "NCERT", subject: "Class 8", isbn: "978-8174505295", pdf: true, localFile: null },
+            { id: 109, title: "Science Exemplar Problems - Class 8", author: "NCERT", subject: "Class 8", isbn: "978-8187889123", pdf: true, localFile: null },
+
+
+            // Class 7
+            { id: 110, title: "Our Environment - Geography - Class 7", author: "NCERT", subject: "Class 7", isbn: "978-8174507008", pdf: true, localFile: null },
+            { id: 111, title: "Science Textbook - Class 7 (NCERT)", author: "NCERT", subject: "Class 7", isbn: "978-9352920259", pdf: true, localFile: null },
+            { id: 112, title: "Our Pasts II - History - Class 7", author: "NCERT", subject: "Class 7", isbn: "978-8174507015", pdf: true, localFile: null },
+
+            // Class 6
+            { id: 113, title: "Social Science - Our Pasts I - Class 6", author: "NCERT", subject: "Class 6", isbn: "978-8174507009", pdf: true, localFile: null },
+            { id: 114, title: "Honeycomb English - Class 6", author: "NCERT", subject: "Class 6", isbn: "978-8174507114", pdf: true, localFile: null },
+            { id: 115, title: "Science Textbook - Class 6 (NCERT)", author: "NCERT", subject: "Class 6", isbn: "978-8177546522", pdf: true, localFile: null },
+
+            // --- GYAN KA SAAR COLLECTION ---
+            
+            // --- 1. Param Gyan ---
+            { id: 201, title: "Bhagavad Gita: The Essence of Life", author: "Maharishi Ved Vyasa", subject: "Gyan Ka Saar: Param Gyan", isbn: "PG-201-GITA", pdf: true, localFile: "Bhagavad-gita (hindi).pdf" },
+            { id: 401, title: "Shri Ramcharitmanas: Morals and Teachings", author: "Tulsidas", subject: "Gyan Ka Saar: Param Gyan", isbn: "PG-401-RAMA", pdf: true, localFile: "Shri Ramcharitmanas - Gita Press (Hindi).pdf" },
+            { id: 402, title: "Vishnu Purana (Abridged)", author: "Ancient Sages", subject: "Gyan Ka Saar: Param Gyan", isbn: "PG-402-VISHNU", pdf: true, localFile: "VISHNU-PURANA English-Sanskrit enhanced scan - all 6 Books in 1 file.pdf" },
+            
+            
+            
+            // --- 2. Veer Gathaa (Kings and Historical Figures) ---
+            { id: 208, title: "Maharana Pratap: A Saga of Courage", author: "Dr. V. N. Rathore", subject: "Gyan Ka Saar: Veer Gathaa", isbn: "VG-208-PRATAP", pdf: true, localFile: "Maharana - inner.pdf" },
+            { id: 209, title: "Rani of Jhansi: The Firebrand Queen", author: "History Dept.", subject: "Gyan Ka Saar: Veer Gathaa", isbn: "VG-209-LAKSHMI", pdf: true, localFile: "38-anurag-jhansi-lakshmibai.pdf" },
+            { id: 210, title: "The Epic Battles of Mahabharata (Summary)", author: "Ancient Sages", subject: "Gyan Ka Saar: Veer Gathaa", isbn: "VG-210-MBH", pdf: true, localFile: "mbh_battles.pdf" },
+            { id: 405, title: "Chhatrapati Shivaji Maharaj: Warrior King", author: "Historian", subject: "Gyan Ka Saar: Veer Gathaa", pdf: true, localFile: "shivaji maharaj.pdf" },
+            { id: 406, title: "Prithviraj Chauhan: The Last Hindu King", author: "Historical Trust", subject: "Gyan Ka Saar: Veer Gathaa", pdf: true, localFile: "prithviraj_chauhan.pdf" },
+            { id: 407, title: "Rana Sanga: The Unconquered Warrior", author: "Dr. H. Sharma", subject: "Gyan Ka Saar: Veer Gathaa", pdf: true, localFile: "rana_sanga_intro.pdf" },
+            { id: 408, title: "Ashoka the Great: Spreading Dharma", author: "Historical Trust", subject: "Gyan Ka Saar: Veer Gathaa", pdf: true, localFile: "ashoka_the_great.pdf" },
+            
+            // --- 3. Shaurya Gathaa: Freedom Fighters (UPDATED SECTION) ---
+            { id: 410, title: "Chandrashekhar Azad: The Revolutionary", author: "Historian", subject: "Gyan Ka Saar: Shaurya Gathaa", pdf: true, localFile: "chandra book in hindi.pdf" },
+            { id: 411, title: "Netaji Subhas Chandra Bose: Jai Hind", author: "Historical Trust", subject: "Gyan Ka Saar: Shaurya Gathaa", pdf: true, localFile: "netaji-bose.pdf" },
+            // NEW ENTRIES ADDED BELOW
+            { id: 412, title: "Shaheed Bhagat Singh: A Life of Sacrifice", author: "Historian", subject: "Gyan Ka Saar: Shaurya Gathaa", pdf: true, localFile: "The Bhagat Singh Reader (Bhagat Singh, Chaman Lal) (z-lib.org).pdf" },
+            { id: 413, title: "Sukhdev Thapar: The Unsung Hero", author: "Historical Trust", subject: "Gyan Ka Saar: Shaurya Gathaa", pdf: true, localFile: "2015.108255.This-Beautiful-India-Uttar-Pardesh.pdf" },
+            { id: 414, title: "Dr. B. R. Ambedkar: Architect of the Constitution", author: "Biographer", subject: "Gyan Ka Saar: Shaurya Gathaa", pdf: true, localFile: "Annihilation of caste Dr.B.r.ambedkar.pdf" },
+
+
+            // --- Fiction and Reference (UPDATED: Removed Panchatantra, Wings of Fire, Tom Sawyer) ---
+            { id: 409, title: "The Psychology of Money (Summary)", author: "Morgan Housel", subject: "Fiction/Reference", isbn: "978-0857197682", pdf: true, localFile: "the-psychology-of-money-by-morgan-housel.pdf" },
+        ];
+
+        // --- RENDER FUNCTIONS ---
+
+        /**
+         * Creates the HTML structure for a single book card.
+         * @param {Object} book - The book data object.
+         * @returns {string} The HTML string for the book card.
+         */
+        function createBookCard(book) {
+            // Determine the URL for the PDF link. 
+            const pdfLink = book.localFile 
+                ? book.localFile 
+                : 'https://ncert.nic.in/textbook.php'; 
+
+            // Determine button label
+            const buttonLabel = book.localFile ? 'View Digital PDF' : 'View Online Resource (NCERT)';
+
+            // PDF/Online button is the main action
+            const pdfButton = book.pdf 
+                ? `<a href="${pdfLink}" target="_blank" 
+                   class="mt-2 w-full flex items-center justify-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors text-xs shadow-md">
+                   <span>&#x1F4BE;</span> ${buttonLabel}
+                   </a>`
+                : '';
+            
+            // Format subject for display
+            let displaySubject = book.subject;
+            if (book.subject.startsWith('Class')) {
+                displaySubject = book.subject.replace('Class ', 'NCERT ');
+            } else if (book.subject === 'Fiction/Reference') {
+                displaySubject = 'General Reading / Financial Literacy';
+            } else if (book.subject.startsWith('Gyan Ka Saar:')) {
+                 displaySubject = book.subject.split(': ')[1]; // E.g., just "Param Gyan"
+            }
+
+
+            return `
+                <div class="bg-white p-4 book-card rounded-xl flex flex-col border-t-2 border-library-gray">
+                    <div class="flex-grow">
+                        <h3 class="text-lg font-bold text-library-dark mb-1 leading-tight mt-1" title="${book.title}">${book.title}</h3>
+                        <p class="text-xs text-gray-600 mb-2 italic">by ${book.author}</p>
+                    </div>
+
+                    <div class="mt-auto pt-3 border-t border-gray-100">
+                        <div class="text-[10px] font-medium text-library-dark bg-library-light px-2 py-0.5 rounded-md mb-2 inline-block border border-library-gray">
+                            Category: ${displaySubject}
+                        </div>
+                        
+                        <!-- Buttons container to stack them nicely -->
+                        <div class="flex flex-col space-y-1 mt-2">
+                            ${pdfButton}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+
+        /**
+         * Groups books by their subject and renders them into categorized sections.
+         */
+        function renderCategorizedBooks() {
+            const container = document.getElementById('categorizedBookList');
+            container.innerHTML = ''; // Clear existing content
+
+            // Define the order of categories 
+            const subjectOrder = [
+                "Class 6", "Class 7", "Class 8", "Class 9", "Class 10", 
+                "Gyan Ka Saar: Param Gyan", 
+                "Gyan Ka Saar: Veer Gathaa", 
+                "Gyan Ka Saar: Shaurya Gathaa", // Added the new Freedom Fighters section
+                "Fiction/Reference"
+            ];
+            
+            // 1. Group the data
+            const groupedBooks = libraryData.reduce((acc, book) => {
+                const subject = book.subject;
+                if (!acc[subject]) {
+                    acc[subject] = [];
+                }
+                acc[subject].push(book);
+                return acc;
+            }, {});
+
+            // 2. Render each group in the defined order
+            subjectOrder.forEach(subject => {
+                const books = groupedBooks[subject];
+                if (books && books.length > 0) {
+                    
+                    let titleText = subject;
+                    let titleStyle = 'text-library-dark';
+                    let icon = '📚';
+
+                    if (subject.startsWith('Class')) {
+                        titleText = `${icon} ${subject} (NCERT Textbooks)`;
+                    } else if (subject.startsWith('Gyan Ka Saar:')) { 
+                        const subCategory = subject.split(': ')[1];
+                        titleText = `🕉️ GYAN KA SAAR: ${subCategory.toUpperCase()}`;
+                        titleStyle = 'text-library-accent';
+                    } else if (subject === 'Fiction/Reference') {
+                        titleText = `📖 Fiction & General Reading`;
+                    }
+
+
+                    const categoryHtml = `
+                        <div class="mb-10 p-6 bg-white rounded-xl shadow-xl border-l-8 border-library-accent/70">
+                            <h3 class="text-2xl font-extrabold mb-5 ${titleStyle} border-b-2 pb-2 border-library-gray/30">${titleText}</h3>
+                            <div class="category-grid">
+                                ${books.map(createBookCard).join('')}
+                            </div>
+                        </div>
+                    `;
+                    container.insertAdjacentHTML('beforeend', categoryHtml);
+                }
+            });
+        }
+
+        // --- INITIALIZATION ---
+        
+        window.onload = function() {
+            // Initial render of all books organized by category
+            renderCategorizedBooks();
+        };
+    </script>
+
+</body>
+</html>
